@@ -171,7 +171,7 @@ class _ConnectionJobReporter:
 
     def on_timeout(self):
         _Messenger.tell_failure(
-            f"Timeout occurred after waiting {self._timeout} seconds"
+            f"Timeout occurred after waiting {self._timeout} seconds for {self._friendly_name}"
         )
 
 
