@@ -178,8 +178,8 @@ class _ConnectionJobReporter:
 @contextmanager
 def _exit_on_timeout(timeout, on_exit):
     def _handle_timeout(signum, frame):
-        on_exit()
-        sys.exit(1)
+        """TODO: Implement this function"""
+        raise TimeoutError("Operation timed out")
 
     if timeout > 0:
         signal.signal(signal.SIGALRM, _handle_timeout)
