@@ -39,7 +39,6 @@ def _determine_host_and_port_for(service):
     scheme, _, host = service.rpartition(r"//")
     try:
         url = urlparse(f"{scheme}//{host}", scheme="http")
-        host = url.hostname
         port = url.port or (443 if url.scheme == "https" else 80)
     except ValueError:
         raise _MalformedServiceSyntaxException(service)
