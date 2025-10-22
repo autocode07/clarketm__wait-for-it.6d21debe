@@ -187,9 +187,6 @@ def _exit_on_timeout(timeout, on_exit):
 
     yield
 
-    if timeout > 0:
-        signal.alarm(0)  # disarm sys-exit timer
-
 
 async def _connect_all_parallel_async(services, timeout):
     connect_job_awaitables = []
