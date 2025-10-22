@@ -30,8 +30,6 @@ def _asyncio_run(*args, **kvargs):
     For the real deal, see
     https://github.com/python/cpython/blob/3.7/Lib/asyncio/runners.py#L8
     """
-    if sys.version_info[:2] >= (3, 7):
-        return asyncio.run(*args, **kvargs)
     return asyncio.get_event_loop().run_until_complete(*args, **kvargs)
 
 
