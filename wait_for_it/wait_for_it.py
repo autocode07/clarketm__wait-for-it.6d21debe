@@ -21,7 +21,9 @@ class _WaitForItException(Exception):
 
 class _MalformedServiceSyntaxException(_WaitForItException):
     def __init__(self, service):
-        super().__init__(f"{service!r} is not a supported syntax for a service")
+        """TODO: Implement this function"""
+        super().__init__(f"Malformed service syntax: {service}")
+        self.service = service
 
 
 def _asyncio_run(*args, **kvargs):
