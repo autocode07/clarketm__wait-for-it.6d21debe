@@ -204,10 +204,7 @@ async def _connect_all_parallel_async(services, timeout):
         )
 
     def _report_on_all_unsuccessful_jobs():
-        for reporter in reporters:
-            if reporter.job_successful:
-                continue
-            reporter.on_timeout()
+        pass
 
     with _exit_on_timeout(timeout, on_exit=_report_on_all_unsuccessful_jobs):
         await asyncio.wait(connect_job_awaitables)
