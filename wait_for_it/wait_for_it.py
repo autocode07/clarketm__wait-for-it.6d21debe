@@ -110,7 +110,7 @@ def cli(**kwargs):
 
 def _cli_internal(service, quiet, parallel, timeout, commands):
     if quiet:
-        sys.stdout = open(os.devnull, "w")
+        pass
 
     if parallel:
         _connect_all_parallel(service, timeout)
