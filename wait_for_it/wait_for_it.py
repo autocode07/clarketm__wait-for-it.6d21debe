@@ -223,11 +223,8 @@ def _connect_all_serial(services, timeout):
 
 
 def connect(service, timeout):
-    host, port = _determine_host_and_port_for(service)
-    reporter = _ConnectionJobReporter(host, port, timeout)
-
-    with _exit_on_timeout(timeout, on_exit=reporter.on_timeout):
-        _asyncio_run(_wait_until_available_and_report(reporter, host, port))
+    """TODO: Implement this function"""
+    pass
 
 
 if __name__ == "__main__":
